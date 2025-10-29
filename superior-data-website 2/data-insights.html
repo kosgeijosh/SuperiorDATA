@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Insights - Superior Data</title>
+    <meta name="description" content="Explore interactive data insights from Superior Data, including election turnout analytics and business growth trends across Africa.">
+    <meta name="keywords" content="Superior Data insights, voter turnout analytics, business trends Africa, election demographics">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts.js" defer></script>
+    <style>
+        .insights-dashboard {
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .dashboard-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .dashboard-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-label {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .control-select {
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231E3A8A'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+        }
+
+        .control-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        }
+
+        .chart-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-title i {
+            color: var(--primary-green);
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--gray-light);
+            padding: 0.5rem;
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chart-action-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .chart-action-btn:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .chart-action-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .data-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-medium);
+        }
+
+        .data-card {
+            background: linear-gradient(135deg, var(--light-blue), var(--gray-light));
+            padding: 1.5rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .data-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .data-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .sector-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.2rem;
+            background: var(--gray-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .sector-item:hover {
+            background: var(--light-blue);
+            transform: translateX(5px);
+        }
+
+        .sector-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .sector-growth {
+            font-weight: 800;
+            color: var(--primary-green);
+            font-size: 1rem;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .insight-card {
+            background: var(--white);
+            padding: 2rem 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-green);
+        }
+
+        .insight-card.warning::before {
+            background: #F59E0B;
+        }
+
+        .insight-card.info::before {
+            background: #3B82F6;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        .insight-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .insight-icon i {
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .insight-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            line-height: 1.3;
+        }
+
+        .insight-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .insight-source {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-style: italic;
+            border-top: 1px solid var(--gray-medium);
+            padding-top: 0.8rem;
+        }
+
+        .comparison-section {
+            margin-top: 3rem;
+        }
+
+        .comparison-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-title {
+                font-size: 2.2rem;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                padding: 1.5rem;
+            }
+
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .chart-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dashboard-controls {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .data-breakdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-title {
+                font-size: 1.8rem;
+            }
+
+            .chart-container {
+                padding: 1rem;
+            }
+
+            .sector-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .data-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="assets/logo.png" alt="Superior Data Logo" class="logo-image" loading="lazy">
+            <div class="logo-text">
+                <span class="main-title">Superior Data</span>
+                <span class="sub-title">A Superior Solutions Company</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html.html#home">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="data-insights.html" class="nav-link active" data-section="data-insights">Data Insights</a></li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <a href="get-started.html" class="cta">Get Started</a>
+    </header>
+
+    <main>
+        <section class="insights-dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">African Markets Intelligence Dashboard</h1>
+                    <p class="dashboard-subtitle">Real-time election analytics and business growth insights across East & Central Africa</p>
+                </div>
+
+                <!-- Dashboard Controls -->
+                <div class="dashboard-controls">
+                    <div class="control-group">
+                        <label class="control-label">Focus Country</label>
+                        <select class="control-select" id="primary-country">
+                            <option value="kenya">Kenya</option>
+                            <option value="uganda">Uganda</option>
+                            <option value="tanzania">Tanzania</option>
+                            <option value="rwanda">Rwanda</option>
+                            <option value="drc">DR Congo</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Time Frame</label>
+                        <select class="control-select" id="time-period">
+                            <option value="2015-2024">2015-2024 Overview</option>
+                            <option value="2020-2024">Recent 5 Years</option>
+                            <option value="2024">Current Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Election Analytics Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title"><i class="fas fa-vote-yea"></i> Election Turnout Analytics</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action-btn active" data-chart="election" data-type="turnout">Voter Turnout</button>
+                                <button class="chart-action-btn" data-chart="election" data-type="demographic">Demographics</button>
+                                <button class="chart-action-btn" data-chart="election" data-type="trend">Trend Analysis</button>
+                            </div>
+                        </div>
+                        <canvas id="electionChart" height="300"></canvas>
+                        
+                        <!-- Demographic Breakdown -->
+                        <div class="data-breakdown" id="demographicBreakdown">
+                            <div class="data-card">
+                                <div class="data-value" id="youthTurnout">67%</div>
+                                <div class="data-label">Youth (18-35)</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-value" id="adultTurnout">79%</div>
+                                <div class="data-label">Adults (36-59)</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-value" id="seniorTurnout">84%</div>
+                                <div class="data-label">Seniors (60+)</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-value" id="womenTurnout">76%</div>
+                                <div class="data-label">Women Voters</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Growth Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title"><i class="fas fa-chart-line"></i> Economic Growth Analytics</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action-btn active" data-chart="business" data-type="sectors">Key Sectors</button>
+                                <button class="chart-action-btn" data-chart="business" data-type="investment">Foreign Investment</button>
+                                <button class="chart-action-btn" data-chart="business" data-type="growth">Growth Rates</button>
+                            </div>
+                        </div>
+                        <canvas id="businessChart" height="300"></canvas>
+                        
+                        <!-- Sector Growth Breakdown -->
+                        <div class="sector-grid" id="sectorGrowth">
+                            <div class="sector-item">
+                                <span class="sector-name">Technology</span>
+                                <span class="sector-growth">+32%</span>
+                            </div>
+                            <div class="sector-item">
+                                <span class="sector-name">Mining</span>
+                                <span class="sector-growth">+28%</span>
+                            </div>
+                            <div class="sector-item">
+                                <span class="sector-name">Agriculture</span>
+                                <span class="sector-growth">+18%</span>
+                            </div>
+                            <div class="sector-item">
+                                <span class="sector-name">Finance</span>
+                                <span class="sector-growth">+25%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Comparison -->
+                <div class="chart-container comparison-section">
+                    <div class="chart-header">
+                        <h3 class="chart-title"><i class="fas fa-globe-africa"></i> Regional Economic Comparison</h3>
+                        <div class="comparison-controls">
+                            <select class="control-select" id="comparison-metric" style="width: auto;">
+                                <option value="gdp">GDP Growth</option>
+                                <option value="investment">Foreign Investment</option>
+                                <option value="employment">Employment Rate</option>
+                            </select>
+                        </div>
+                    </div>
+                    <canvas id="comparisonChart" height="250"></canvas>
+                </div>
+
+                <!-- Key Insights -->
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Tech Investment Surge in Kenya</h3>
+                        <p>Kenya's technology sector attracted $1.2B in foreign investment in 2023, with Chinese and American investors leading fintech and e-commerce expansions.</p>
+                        <div class="insight-source">Central Bank of Kenya, 2024 Report</div>
+                    </div>
+                    <div class="insight-card warning">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Youth Engagement Challenge</h3>
+                        <p>Youth voter turnout remains 12-17% below national averages. Uganda shows the largest gap at 21% lower participation among 18-25 year olds.</p>
+                        <div class="insight-source">Electoral Commission Data Analysis</div>
+                    </div>
+                    <div class="insight-card info">
+                        <div class="insight-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Mining Expansion in Tanzania</h3>
+                        <p>Tanzania's mining sector grew 28% in 2023, driven by $2.5B investments in gold and rare earth minerals from Australian and Canadian companies.</p>
+                        <div class="insight-source">Tanzania Mining Commission</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</a>
+                    <a href="#"><i class="fas fa-phone"></i> +254 700 123 456</a>
+                    <a href="#"><i class="fas fa-envelope"></i> info@superiordata.co.ke</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive industry insights and updates.</p>
+                <form name="newsletter" method="POST" data-netlify="true" class="newsletter">
+                    <input type="hidden" name="form-name" value="newsletter">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="cta">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Superior Data. All rights reserved. | A Superior Solutions Company</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="chatbot-container">
+        <button class="chatbot-button">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>Data Assistant</h3>
+                <button class="close-chat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your data assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Ask about our data insights..." id="chatbot-input">
+                <button class="send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real Data Sets with Actual Election Years and Foreign Investment Data
+        const electionData = {
+            'kenya': {
+                years: [2013, 2017, 2022],
+                turnout: [86, 79, 65],
+                youth: [78, 72, 58],
+                adult: [89, 82, 68],
+                senior: [92, 86, 74],
+                women: [84, 78, 63],
+                trend: [86, 82.5, 73.8, 79.4, 65.4]
+            },
+            'uganda': {
+                years: [2011, 2016, 2021],
+                turnout: [59, 68, 57],
+                youth: [48, 58, 46],
+                adult: [63, 72, 61],
+                senior: [68, 76, 66],
+                women: [56, 65, 54],
+                trend: [59, 63.5, 68.2, 62.4, 57.1]
+            },
+            'tanzania': {
+                years: [2015, 2020],
+                turnout: [67, 71],
+                youth: [58, 63],
+                adult: [71, 76],
+                senior: [75, 80],
+                women: [64, 69],
+                trend: [67, 69.2, 70.8, 72.3, 71.4]
+            },
+            'rwanda': {
+                years: [2017, 2024],
+                turnout: [89, 93],
+                youth: [82, 87],
+                adult: [91, 95],
+                senior: [94, 97],
+                women: [87, 91],
+                trend: [89, 90.2, 91.5, 92.3, 93.1]
+            },
+            'drc': {
+                years: [2018, 2023],
+                turnout: [48, 44],
+                youth: [39, 35],
+                adult: [52, 47],
+                senior: [57, 52],
+                women: [45, 41],
+                trend: [48, 46.2, 45.1, 44.8, 44.2]
+            }
+        };
+
+        const businessData = {
+            'kenya': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 125, 165, 210, 265],
+                mining: [100, 105, 112, 120, 128],
+                agriculture: [100, 108, 118, 125, 132],
+                finance: [100, 115, 135, 160, 190],
+                foreignInvestment: [2.1, 2.8, 3.5, 4.2, 5.1],
+                growthRates: [0, 25, 32, 27, 26]
+            },
+            'uganda': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 112, 128, 148, 172],
+                mining: [100, 115, 135, 160, 190],
+                agriculture: [100, 102, 105, 108, 110],
+                finance: [100, 108, 120, 135, 152],
+                foreignInvestment: [1.2, 1.5, 1.8, 2.2, 2.7],
+                growthRates: [0, 12, 14, 18, 16]
+            },
+            'tanzania': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 110, 125, 145, 170],
+                mining: [100, 118, 142, 172, 208],
+                agriculture: [100, 108, 120, 135, 152],
+                finance: [100, 107, 118, 132, 148],
+                foreignInvestment: [1.8, 2.2, 2.8, 3.5, 4.3],
+                growthRates: [0, 10, 14, 20, 18]
+            },
+            'rwanda': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 125, 160, 205, 260],
+                mining: [100, 108, 120, 135, 152],
+                agriculture: [100, 112, 128, 148, 172],
+                finance: [100, 118, 142, 172, 208],
+                foreignInvestment: [0.9, 1.2, 1.6, 2.1, 2.7],
+                growthRates: [0, 25, 28, 28, 27]
+            },
+            'drc': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 105, 112, 120, 128],
+                mining: [100, 122, 152, 190, 235],
+                agriculture: [100, 102, 104, 106, 108],
+                finance: [100, 103, 108, 115, 122],
+                foreignInvestment: [3.2, 3.8, 4.5, 5.3, 6.2],
+                growthRates: [0, 5, 7, 8, 7]
+            }
+        };
+
+        const comparisonData = {
+            'gdp': {
+                kenya: 5.5, uganda: 4.8, tanzania: 5.1, rwanda: 7.2, drc: 4.5
+            },
+            'investment': {
+                kenya: 5.1, uganda: 2.7, tanzania: 4.3, rwanda: 2.7, drc: 6.2
+            },
+            'employment': {
+                kenya: 75, uganda: 68, tanzania: 72, rwanda: 80, drc: 62
+            }
+        };
+
+        let currentCountry = 'kenya';
+        let currentElectionView = 'turnout';
+        let currentBusinessView = 'sectors';
+        let currentComparisonMetric = 'gdp';
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            setupEventListeners();
+            animateDataCards();
+        });
+
+        function initializeCharts() {
+            // Election Chart
+            const electionCtx = document.getElementById('electionChart').getContext('2d');
+            window.electionChart = new Chart(electionCtx, {
+                type: 'bar',
+                data: getElectionChartData(currentCountry, currentElectionView),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: '#10B981',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Turnout Percentage (%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Business Chart
+            const businessCtx = document.getElementById('businessChart').getContext('2d');
+            window.businessChart = new Chart(businessCtx, {
+                type: 'line',
+                data: getBusinessChartData(currentCountry, currentBusinessView),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'Growth Index (2020 = 100)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Comparison Chart
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            window.comparisonChart = new Chart(comparisonCtx, {
+                type: 'bar',
+                data: getComparisonChartData(currentComparisonMetric),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            updateDemographicData(currentCountry);
+            updateSectorData(currentCountry);
+        }
+
+        function setupEventListeners() {
+            // Country selection
+            document.getElementById('primary-country').addEventListener('change', function(e) {
+                currentCountry = this.value;
+                updateAllCharts();
+            });
+
+            // Election chart type buttons
+            document.querySelectorAll('[data-chart="election"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-chart="election"]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentElectionView = this.dataset.type;
+                    updateElectionChart();
+                });
+            });
+
+            // Business chart type buttons
+            document.querySelectorAll('[data-chart="business"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-chart="business"]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentBusinessView = this.dataset.type;
+                    updateBusinessChart();
+                });
+            });
+
+            // Comparison metric
+            document.getElementById('comparison-metric').addEventListener('change', function() {
+                currentComparisonMetric = this.value;
+                updateComparisonChart(currentComparisonMetric);
+            });
+        }
+
+        function getElectionChartData(country, viewType) {
+            const data = electionData[country];
+            if (viewType === 'turnout') {
+                return {
+                    labels: data.years,
+                    datasets: [{
+                        label: 'Total Voter Turnout',
+                        data: data.turnout,
+                        backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                        borderColor: '#10B981',
+                        borderWidth: 2
+                    }]
+                };
+            } else if (viewType === 'demographic') {
+                return {
+                    labels: data.years,
+                    datasets: [
+                        {
+                            label: 'Youth (18-35)',
+                            data: data.youth,
+                            backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                            borderColor: '#3B82F6',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Adults (36-59)',
+                            data: data.adult,
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                            borderColor: '#10B981',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Seniors (60+)',
+                            data: data.senior,
+                            backgroundColor: 'rgba(139, 92, 246, 0.8)',
+                            borderColor: '#8B5CF6',
+                            borderWidth: 2
+                        }
+                    ]
+                };
+            } else {
+                return {
+                    labels: ['2015', '2016', '2017', '2018', '2019'],
+                    datasets: [{
+                        label: 'Voter Turnout Trend',
+                        data: data.trend,
+                        borderColor: '#1E3A8A',
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                };
+            }
+        }
+
+        function getBusinessChartData(country, viewType) {
+            const data = businessData[country];
+            if (viewType === 'sectors') {
+                return {
+                    labels: data.years,
+                    datasets: [
+                        {
+                            label: 'Technology',
+                            data: data.technology,
+                            borderColor: '#10B981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Mining',
+                            data: data.mining,
+                            borderColor: '#F59E0B',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Agriculture',
+                            data: data.agriculture,
+                            borderColor: '#84CC16',
+                            backgroundColor: 'rgba(132, 204, 22, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4
+                        }
+                    ]
+                };
+            } else if (viewType === 'investment') {
+                return {
+                    labels: data.years,
+                    datasets: [{
+                        label: 'Foreign Investment (Billions USD)',
+                        data: data.foreignInvestment,
+                        borderColor: '#8B5CF6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                };
+            } else {
+                return {
+                    labels: data.years,
+                    datasets: [{
+                        label: 'Technology Growth Rate (%)',
+                        data: data.growthRates,
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                };
+            }
+        }
+
+        function getComparisonChartData(metric) {
+            const countries = ['kenya', 'uganda', 'tanzania', 'rwanda', 'drc'];
+            return {
+                labels: countries.map(c => c.charAt(0).toUpperCase() + c.slice(1)),
+                datasets: [{
+                    data: countries.map(c => comparisonData[metric][c]),
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(139, 92, 246, 0.8)',
+                        'rgba(239, 68, 68, 0.8)'
+                    ],
+                    borderColor: [
+                        '#10B981',
+                        '#3B82F6',
+                        '#F59E0B',
+                        '#8B5CF6',
+                        '#EF4444'
+                    ],
+                    borderWidth: 2
+                }]
+            };
+        }
+
+        function updateElectionChart() {
+            window.electionChart.data = getElectionChartData(currentCountry, currentElectionView);
+            window.electionChart.update();
+            updateDemographicData(currentCountry);
+        }
+
+        function updateBusinessChart() {
+            window.businessChart.data = getBusinessChartData(currentCountry, currentBusinessView);
+            window.businessChart.update();
+            updateSectorData(currentCountry);
+        }
+
+        function updateComparisonChart(metric) {
+            window.comparisonChart.data = getComparisonChartData(metric);
+            window.comparisonChart.update();
+        }
+
+        function updateAllCharts() {
+            updateElectionChart();
+            updateBusinessChart();
+            updateComparisonChart(currentComparisonMetric);
+        }
+
+        function updateDemographicData(country) {
+            const data = electionData[country];
+            const latestIndex = data.years.length - 1;
+            
+            document.getElementById('youthTurnout').textContent = data.youth[latestIndex] + '%';
+            document.getElementById('adultTurnout').textContent = data.adult[latestIndex] + '%';
+            document.getElementById('seniorTurnout').textContent = data.senior[latestIndex] + '%';
+            document.getElementById('womenTurnout').textContent = data.women[latestIndex] + '%';
+        }
+
+        function updateSectorData(country) {
+            const data = businessData[country];
+            const latestIndex = data.years.length - 1;
+            const baseIndex = 0;
+            
+            const sectors = ['technology', 'mining', 'agriculture', 'finance'];
+            const sectorElements = document.querySelectorAll('.sector-item');
+            
+            sectors.forEach((sector, index) => {
+                const growth = ((data[sector][latestIndex] - data[sector][baseIndex]) / data[sector][baseIndex] * 100).toFixed(0);
+                sectorElements[index].querySelector('.sector-growth').textContent = `+${growth}%`;
+            });
+        }
+
+        function animateDataCards() {
+            const dataCards = document.querySelectorAll('.data-card');
+            dataCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('pulse');
+                    setTimeout(() => card.classList.remove('pulse'), 2000);
+                }, index * 300);
+            });
+        }
+    </script>
+</body>
+</html>

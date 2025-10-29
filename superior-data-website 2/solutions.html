@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions - Superior Data</title>
+    <meta name="description" content="Explore Superior Data's scalable analytics solutions for African markets - from predictive analytics to real-time insights.">
+    <meta name="keywords" content="Superior Data solutions, predictive analytics Africa, embedded analytics, data operations">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+    <style>
+        /* Additional Styles for Solutions Page */
+        .solutions-hero {
+            padding: 6rem 2rem;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .solutions-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .solutions-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .solution-stat {
+            text-align: center;
+        }
+
+        .solution-stat .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-stat .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .solutions-main {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .solution-card-featured {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-medium);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card-featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        }
+
+        .solution-card-featured:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .solution-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .solution-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .solution-card-featured h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .solution-card-featured p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .solution-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .solution-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-medium);
+            display: flex;
+            align-items: center;
+        }
+
+        .solution-features li:last-child {
+            border-bottom: none;
+        }
+
+        .solution-features i {
+            color: var(--primary-green);
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle-btn {
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            background: var(--secondary-blue);
+            transform: scale(1.1);
+        }
+
+        /* Dark Theme Styles */
+        body.dark-theme {
+            background: var(--dark-blue);
+            color: var(--gray-light);
+        }
+
+        body.dark-theme .solutions-main {
+            background: var(--dark-blue);
+        }
+
+        body.dark-theme .solution-card-featured {
+            background: var(--dark-navy);
+            border-color: var(--gray-medium);
+        }
+
+        body.dark-theme .solution-card-featured h3 {
+            color: var(--white);
+        }
+
+        body.dark-theme .solution-card-featured p {
+            color: var(--gray-light);
+        }
+
+        body.dark-theme .solution-features li {
+            border-color: var(--gray-medium);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .solutions-hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .solutions-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .solution-card-featured {
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <header>
+        <div class="logo">
+            <img src="assets/logo.png" alt="Superior Data Logo" class="logo-image" loading="lazy">
+            <div class="logo-text">
+                <span class="main-title">Superior Data</span>
+                <span class="sub-title">A Superior Solutions Company</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html.html#home">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="solutions.html" class="nav-link active" data-section="solutions">Solutions</a></li>
+                <li><a href="data-insights.html">Data Insights</a></li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="get-started.html" class="cta">Get Started</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Solutions Hero Section -->
+        <section class="solutions-hero" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);">
+            <div class="container">
+                <div class="solutions-hero-content">
+                    <h1>Solutions That Scale With Your Business</h1>
+                    <p class="hero-subtitle">Flexible offerings — from self-serve analytics to embedded dashboards and full managed services tailored for African markets.</p>
+                    
+                    <div class="solutions-stats">
+                        <div class="solution-stat">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Client Retention</span>
+                        </div>
+                        <div class="solution-stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Support</span>
+                        </div>
+                        <div class="solution-stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">African Countries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Grid -->
+        <section class="solutions-main">
+            <div class="container">
+                <h2 class="section-title">Our Scalable Solutions</h2>
+                <p class="section-subtitle">Choose the right analytics approach for your business needs across East and Central Africa</p>
+                
+                <div class="solutions-grid">
+                    <div class="solution-card-featured">
+                        <div class="solution-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Predictive Analytics</h3>
+                        <p>Forecast demand, optimize operations, and reduce churn using machine learning models trained on African market data.</p>
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> Demand forecasting</li>
+                            <li><i class="fas fa-check"></i> Operational optimization</li>
+                            <li><i class="fas fa-check"></i> Churn reduction analysis</li>
+                            <li><i class="fas fa-check"></i> Machine learning models</li>
+                        </ul>
+                        <a href="contact.html?solution=predictive-analytics" class="cta">Learn More</a>
+                    </div>
+
+                    <div class="solution-card-featured">
+                        <div class="solution-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Embedded Analytics</h3>
+                        <p>Bring powerful dashboards and insights directly to your product with our secure embedding APIs and white-label solutions.</p>
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> White-label dashboards</li>
+                            <li><i class="fas fa-check"></i> Secure embedding APIs</li>
+                            <li><i class="fas fa-check"></i> Custom branding</li>
+                            <li><i class="fas fa-check"></i> Real-time data sync</li>
+                        </ul>
+                        <a href="contact.html?solution=embedded-analytics" class="cta">Learn More</a>
+                    </div>
+
+                    <div class="solution-card-featured">
+                        <div class="solution-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Data Operations</h3>
+                        <p>End-to-end data pipelines, from ingestion to transformation and monitoring, ensuring data quality and reliability.</p>
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> Data pipeline management</li>
+                            <li><i class="fas fa-check"></i> ETL/ELT processes</li>
+                            <li><i class="fas fa-check"></i> Quality monitoring</li>
+                            <li><i class="fas fa-check"></i> Performance optimization</li>
+                        </ul>
+                        <a href="contact.html?solution=data-ops" class="cta">Learn More</a>
+                    </div>
+
+                    <div class="solution-card-featured">
+                        <div class="solution-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Real-time Insights</h3>
+                        <p>Stream analytics and instant alerts for operational visibility and immediate decision-making across your organization.</p>
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> Live data streaming</li>
+                            <li><i class="fas fa-check"></i> Instant alerts & notifications</li>
+                            <li><i class="fas fa-check"></i> Operational dashboards</li>
+                            <li><i class="fas fa-check"></i> Performance metrics</li>
+                        </ul>
+                        <a href="contact.html?solution=real-time-insights" class="cta">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="service-cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Scale Your Analytics?</h2>
+                    <p>Choose the perfect solution for your business needs and start transforming your data into actionable insights today.</p>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="cta large">Get Started</a>
+                        <a href="case-studies.html" class="cta secondary">View Case Studies</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Superior Data</h3>
+                <p>Trusted data analytics for Africa's elections and business landscape since 2015.</p>
+                <div class="social-links">
+                    <a href="https://x.com/SuperiorDataKE"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/superior-data"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/SuperiorDataKE"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/superior_data"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <div class="footer-links">
+                    <a href="election-analytics.html">Election Analytics</a>
+                    <a href="business-intelligence.html">Business Intelligence</a>
+                    <a href="custom-data-solutions.html">Custom Data Solutions</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <div class="footer-links">
+                    <a href="about.html">About Us</a>
+                    <a href="case-studies.html">Case Studies</a>
+                    <a href="testimonials.html">Testimonials</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive industry insights and updates.</p>
+                <form name="newsletter" method="POST" data-netlify="true" class="newsletter">
+                    <input type="hidden" name="form-name" value="newsletter">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="cta">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Superior Data. All rights reserved. | A Superior Solutions Company</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="chatbot-container">
+        <button class="chatbot-button">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>Data Assistant</h3>
+                <button class="close-chat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your data assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Ask about our solutions..." id="chatbot-input">
+                <button class="send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Check for saved theme or prefer-color-scheme
+            const savedTheme = localStorage.getItem('theme') || 'light-theme';
+            document.body.className = savedTheme;
+            updateThemeIcon(savedTheme);
+            
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.body.className;
+                const newTheme = currentTheme === 'light-theme' ? 'dark-theme' : 'light-theme';
+                
+                document.body.className = newTheme;
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+            
+            function updateThemeIcon(theme) {
+                if (theme === 'dark-theme') {
+                    themeIcon.className = 'fas fa-sun';
+                    themeToggle.setAttribute('aria-label', 'Switch to light theme');
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                    themeToggle.setAttribute('aria-label', 'Switch to dark theme');
+                }
+            }
+            
+            // Initialize other functionality from main scripts
+            if (typeof initializeBackToTop === 'function') initializeBackToTop();
+            if (typeof initializeChatbot === 'function') initializeChatbot();
+            if (typeof initializeAnimations === 'function') initializeAnimations();
+        });
+    </script>
+</body>
+</html>

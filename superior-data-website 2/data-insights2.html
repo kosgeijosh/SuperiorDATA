@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Insights - Superior Data</title>
+    <meta name="description" content="Explore interactive data insights from Superior Data, including election turnout analytics and business growth trends across Africa.">
+    <meta name="keywords" content="Superior Data insights, voter turnout analytics, business trends Africa, election demographics">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts.js" defer></script>
+    <style>
+        /* Previous styles remain the same, adding specific styles for business chart */
+        
+        .business-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-medium);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--light-blue), var(--gray-light));
+            padding: 1.5rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .investment-source {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .source-item {
+            background: var(--gray-light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .source-country {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .source-amount {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .growth-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .growth-item {
+            background: var(--gray-light);
+            padding: 1rem 0.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .growth-year {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .growth-rate {
+            font-weight: 800;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        /* Rest of your existing styles remain the same */
+    </style>
+</head>
+<body>
+    <!-- Header and other sections remain the same -->
+
+    <main>
+        <section class="insights-dashboard">
+            <div class="container">
+                <!-- Previous content remains the same -->
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Election Analytics Chart (unchanged) -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title"><i class="fas fa-vote-yea"></i> Election Turnout Analytics</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action-btn active" data-chart="election" data-type="turnout">Voter Turnout</button>
+                                <button class="chart-action-btn" data-chart="election" data-type="demographic">Demographics</button>
+                                <button class="chart-action-btn" data-chart="election" data-type="trend">Trend Analysis</button>
+                            </div>
+                        </div>
+                        <canvas id="electionChart" height="300"></canvas>
+                        
+                        <div class="data-breakdown" id="demographicBreakdown">
+                            <div class="data-card">
+                                <div class="data-value" id="youthTurnout">67%</div>
+                                <div class="data-label">Youth (18-35)</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-value" id="adultTurnout">79%</div>
+                                <div class="data-label">Adults (36-59)</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-value" id="seniorTurnout">84%</div>
+                                <div class="data-label">Seniors (60+)</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-value" id="womenTurnout">76%</div>
+                                <div class="data-label">Women Voters</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IMPROVED Business Growth Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title"><i class="fas fa-chart-line"></i> Economic Growth Analytics</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action-btn active" data-chart="business" data-type="sectors">Key Sectors</button>
+                                <button class="chart-action-btn" data-chart="business" data-type="investment">Foreign Investment</button>
+                                <button class="chart-action-btn" data-chart="business" data-type="growth">Growth Rates</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Main Business Chart -->
+                        <canvas id="businessChart" height="250"></canvas>
+                        
+                        <!-- Dynamic Content Areas -->
+                        <div id="sectorsContent" class="business-content">
+                            <div class="sector-grid" id="sectorGrowth">
+                                <div class="sector-item">
+                                    <span class="sector-name">Technology</span>
+                                    <span class="sector-growth">+32%</span>
+                                </div>
+                                <div class="sector-item">
+                                    <span class="sector-name">Mining</span>
+                                    <span class="sector-growth">+28%</span>
+                                </div>
+                                <div class="sector-item">
+                                    <span class="sector-name">Agriculture</span>
+                                    <span class="sector-growth">+18%</span>
+                                </div>
+                                <div class="sector-item">
+                                    <span class="sector-name">Finance</span>
+                                    <span class="sector-growth">+25%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="investmentContent" class="business-content" style="display: none;">
+                            <div class="business-metrics">
+                                <div class="metric-card">
+                                    <div class="metric-value" id="totalInvestment">$5.1B</div>
+                                    <div class="metric-label">Total Investment</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value" id="investmentGrowth">+143%</div>
+                                    <div class="metric-label">5-Year Growth</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value" id="avgDealSize">$42M</div>
+                                    <div class="metric-label">Avg Deal Size</div>
+                                </div>
+                            </div>
+                            <div class="investment-source">
+                                <div class="source-item">
+                                    <div class="source-country">China</div>
+                                    <div class="source-amount">$2.1B</div>
+                                </div>
+                                <div class="source-item">
+                                    <div class="source-country">USA</div>
+                                    <div class="source-amount">$1.4B</div>
+                                </div>
+                                <div class="source-item">
+                                    <div class="source-country">UK</div>
+                                    <div class="source-amount">$0.8B</div>
+                                </div>
+                                <div class="source-item">
+                                    <div class="source-country">UAE</div>
+                                    <div class="source-amount">$0.5B</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="growthContent" class="business-content" style="display: none;">
+                            <div class="growth-comparison">
+                                <div class="growth-item">
+                                    <div class="growth-year">2020</div>
+                                    <div class="growth-rate">0%</div>
+                                </div>
+                                <div class="growth-item">
+                                    <div class="growth-year">2021</div>
+                                    <div class="growth-rate">+25%</div>
+                                </div>
+                                <div class="growth-item">
+                                    <div class="growth-year">2022</div>
+                                    <div class="growth-rate">+32%</div>
+                                </div>
+                                <div class="growth-item">
+                                    <div class="growth-year">2023</div>
+                                    <div class="growth-rate">+27%</div>
+                                </div>
+                                <div class="growth-item">
+                                    <div class="growth-year">2024</div>
+                                    <div class="growth-rate">+26%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rest of the content remains the same -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer and other sections remain the same -->
+
+    <script>
+        // Enhanced Business Data with more detailed information
+        const businessData = {
+            'kenya': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 125, 165, 210, 265],
+                mining: [100, 105, 112, 120, 128],
+                agriculture: [100, 108, 118, 125, 132],
+                finance: [100, 115, 135, 160, 190],
+                foreignInvestment: [2.1, 2.8, 3.5, 4.2, 5.1],
+                growthRates: [0, 25, 32, 27, 26],
+                investmentSources: {
+                    'China': 2.1,
+                    'USA': 1.4,
+                    'UK': 0.8,
+                    'UAE': 0.5,
+                    'Other': 0.3
+                }
+            },
+            'uganda': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 112, 128, 148, 172],
+                mining: [100, 115, 135, 160, 190],
+                agriculture: [100, 102, 105, 108, 110],
+                finance: [100, 108, 120, 135, 152],
+                foreignInvestment: [1.2, 1.5, 1.8, 2.2, 2.7],
+                growthRates: [0, 12, 14, 18, 16],
+                investmentSources: {
+                    'China': 1.1,
+                    'USA': 0.6,
+                    'UK': 0.4,
+                    'UAE': 0.3,
+                    'Other': 0.3
+                }
+            },
+            'tanzania': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 110, 125, 145, 170],
+                mining: [100, 118, 142, 172, 208],
+                agriculture: [100, 108, 120, 135, 152],
+                finance: [100, 107, 118, 132, 148],
+                foreignInvestment: [1.8, 2.2, 2.8, 3.5, 4.3],
+                growthRates: [0, 10, 14, 20, 18],
+                investmentSources: {
+                    'China': 1.5,
+                    'USA': 0.9,
+                    'UK': 0.6,
+                    'UAE': 0.4,
+                    'Other': 0.3
+                }
+            },
+            'rwanda': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 125, 160, 205, 260],
+                mining: [100, 108, 120, 135, 152],
+                agriculture: [100, 112, 128, 148, 172],
+                finance: [100, 118, 142, 172, 208],
+                foreignInvestment: [0.9, 1.2, 1.6, 2.1, 2.7],
+                growthRates: [0, 25, 28, 28, 27],
+                investmentSources: {
+                    'China': 0.8,
+                    'USA': 0.6,
+                    'UK': 0.4,
+                    'UAE': 0.3,
+                    'Other': 0.2
+                }
+            },
+            'drc': {
+                years: [2020, 2021, 2022, 2023, 2024],
+                technology: [100, 105, 112, 120, 128],
+                mining: [100, 122, 152, 190, 235],
+                agriculture: [100, 102, 104, 106, 108],
+                finance: [100, 103, 108, 115, 122],
+                foreignInvestment: [3.2, 3.8, 4.5, 5.3, 6.2],
+                growthRates: [0, 5, 7, 8, 7],
+                investmentSources: {
+                    'China': 4.1,
+                    'USA': 0.8,
+                    'UK': 0.5,
+                    'UAE': 0.3,
+                    'Other': 0.5
+                }
+            }
+        };
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            setupEventListeners();
+            animateDataCards();
+        });
+
+        function initializeCharts() {
+            // Election Chart (unchanged)
+            const electionCtx = document.getElementById('electionChart').getContext('2d');
+            window.electionChart = new Chart(electionCtx, {
+                type: 'bar',
+                data: getElectionChartData(currentCountry, currentElectionView),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: '#10B981',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Turnout Percentage (%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Enhanced Business Chart with better visuals
+            const businessCtx = document.getElementById('businessChart').getContext('2d');
+            window.businessChart = new Chart(businessCtx, {
+                type: 'line',
+                data: getBusinessChartData(currentCountry, currentBusinessView),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15,
+                                font: {
+                                    size: 12,
+                                    weight: '600'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: '#10B981',
+                            borderWidth: 2,
+                            cornerRadius: 8,
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        if (currentBusinessView === 'investment') {
+                                            label += '$' + context.parsed.y.toFixed(1) + 'B';
+                                        } else if (currentBusinessView === 'growth') {
+                                            label += context.parsed.y + '%';
+                                        } else {
+                                            label += context.parsed.y;
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: currentBusinessView !== 'growth',
+                            title: {
+                                display: true,
+                                text: getBusinessYAxisLabel(currentBusinessView),
+                                font: {
+                                    weight: '600'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+
+            // Comparison Chart (unchanged)
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            window.comparisonChart = new Chart(comparisonCtx, {
+                type: 'bar',
+                data: getComparisonChartData(currentComparisonMetric),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            updateDemographicData(currentCountry);
+            updateBusinessMetrics(currentCountry);
+        }
+
+        function getBusinessYAxisLabel(viewType) {
+            const labels = {
+                'sectors': 'Growth Index (2020 = 100)',
+                'investment': 'Foreign Investment (Billions USD)',
+                'growth': 'Growth Rate (%)'
+            };
+            return labels[viewType];
+        }
+
+        function getBusinessChartData(country, viewType) {
+            const data = businessData[country];
+            if (viewType === 'sectors') {
+                return {
+                    labels: data.years,
+                    datasets: [
+                        {
+                            label: 'Technology',
+                            data: data.technology,
+                            borderColor: '#10B981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Mining',
+                            data: data.mining,
+                            borderColor: '#F59E0B',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Agriculture',
+                            data: data.agriculture,
+                            borderColor: '#84CC16',
+                            backgroundColor: 'rgba(132, 204, 22, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Finance',
+                            data: data.finance,
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                };
+            } else if (viewType === 'investment') {
+                return {
+                    labels: data.years,
+                    datasets: [{
+                        label: 'Foreign Investment',
+                        data: data.foreignInvestment,
+                        borderColor: '#8B5CF6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                };
+            } else {
+                return {
+                    labels: data.years,
+                    datasets: [{
+                        label: 'Technology Sector Growth',
+                        data: data.growthRates,
+                        borderColor: '#EF4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                };
+            }
+        }
+
+        function setupEventListeners() {
+            // Country selection
+            document.getElementById('primary-country').addEventListener('change', function(e) {
+                currentCountry = this.value;
+                updateAllCharts();
+            });
+
+            // Election chart type buttons (unchanged)
+            document.querySelectorAll('[data-chart="election"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-chart="election"]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentElectionView = this.dataset.type;
+                    updateElectionChart();
+                });
+            });
+
+            // Enhanced Business chart type buttons with content switching
+            document.querySelectorAll('[data-chart="business"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-chart="business"]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentBusinessView = this.dataset.type;
+                    updateBusinessChart();
+                    
+                    // Show/hide appropriate content sections
+                    document.querySelectorAll('.business-content').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    
+                    if (currentBusinessView === 'sectors') {
+                        document.getElementById('sectorsContent').style.display = 'block';
+                    } else if (currentBusinessView === 'investment') {
+                        document.getElementById('investmentContent').style.display = 'block';
+                    } else if (currentBusinessView === 'growth') {
+                        document.getElementById('growthContent').style.display = 'block';
+                    }
+                });
+            });
+
+            // Comparison metric (unchanged)
+            document.getElementById('comparison-metric').addEventListener('change', function() {
+                currentComparisonMetric = this.value;
+                updateComparisonChart(currentComparisonMetric);
+            });
+        }
+
+        function updateBusinessChart() {
+            window.businessChart.data = getBusinessChartData(currentCountry, currentBusinessView);
+            window.businessChart.options.scales.y.title.text = getBusinessYAxisLabel(currentBusinessView);
+            window.businessChart.update();
+            updateBusinessMetrics(currentCountry);
+        }
+
+        function updateBusinessMetrics(country) {
+            const data = businessData[country];
+            const latestIndex = data.years.length - 1;
+            const baseIndex = 0;
+            
+            // Update sector growth percentages
+            const sectors = ['technology', 'mining', 'agriculture', 'finance'];
+            const sectorElements = document.querySelectorAll('.sector-item');
+            
+            sectors.forEach((sector, index) => {
+                const growth = ((data[sector][latestIndex] - data[sector][baseIndex]) / data[sector][baseIndex] * 100).toFixed(0);
+                sectorElements[index].querySelector('.sector-growth').textContent = `+${growth}%`;
+            });
+            
+            // Update investment metrics
+            document.getElementById('totalInvestment').textContent = `$${data.foreignInvestment[latestIndex].toFixed(1)}B`;
+            
+            const investmentGrowth = ((data.foreignInvestment[latestIndex] - data.foreignInvestment[baseIndex]) / data.foreignInvestment[baseIndex] * 100).toFixed(0);
+            document.getElementById('investmentGrowth').textContent = `+${investmentGrowth}%`;
+            
+            // Update growth rates
+            const growthElements = document.querySelectorAll('.growth-item .growth-rate');
+            data.growthRates.forEach((rate, index) => {
+                if (index > 0) {
+                    growthElements[index].textContent = `+${rate}%`;
+                } else {
+                    growthElements[index].textContent = `${rate}%`;
+                }
+            });
+        }
+
+        // Rest of the functions remain the same...
+    </script>
+</body>
+</html>

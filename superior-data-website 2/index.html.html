@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superior Data - Trusted Insights for Africa's Elections & Business</title>
+    <meta name="description" content="Superior Data provides trusted data analytics for elections and business in East and Central Africa since 2015.">
+    <meta name="keywords" content="Superior Data, data analytics Africa, election analytics, business intelligence">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="assets/logo.png" alt="Superior Data Logo" class="logo-image" loading="lazy">
+            <div class="logo-text">
+                <span class="main-title">Superior Data</span>
+                <span class="sub-title">A Superior Solutions Company</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="#charts">Data Insights</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#companies">Companies</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <a href="get-started.html" class="cta">Get Started</a>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Superior Insights for Africa's Future</h1>
+                <p>Trusted data science for elections, voter fraud detection, and investment analytics in East & Central Africa.</p>
+                <a href="get-started.html" class="cta">Explore Our Solutions</a>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h1 class="section-title">Our Services</h1>
+                <div class="service-grid">
+                    <a href="services.html#election-analytics" class="service-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Election Analytics</h3>
+                        <p>Predict outcomes, detect fraud with AI-driven models for transparent elections.</p>
+                    </a>
+                    <a href="services.html#business-intelligence" class="service-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Business Intelligence</h3>
+                        <p>Market entry data and investment analytics for East/Central Africa.</p>
+                    </a>
+                    <a href="services.html#custom-data" class="service-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Custom Data Solutions</h3>
+                        <p>IoT-integrated collection and ethical AI insights tailored to your needs.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="charts" class="charts-section">
+            <div class="container">
+                <h1 class="section-title">Data Insights</h1>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title election-title">Election Turnout Analytics</h3>
+                            <div class="chart-filters">
+                                <button class="active" onclick="filterVoterChart('all')">All</button>
+                                <button onclick="filterVoterChart('kenya')">Kenya</button>
+                                <button onclick="filterVoterChart('uganda')">Uganda</button>
+                                <button onclick="filterVoterChart('tanzania')">Tanzania</button>
+                            </div>
+                        </div>
+                        <canvas id="electionChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Profit Growth Analytics</h3>
+                            <div class="chart-filters">
+                                <button class="active" onclick="filterProfitChart('all')">All</button>
+                                <button onclick="filterProfitChart('east')">East Africa</button>
+                                <button onclick="filterProfitChart('central')">Central Africa</button>
+                            </div>
+                        </div>
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="case-studies" class="case-studies">
+            <div class="container">
+                <h1 class="section-title">Case Studies</h1>
+                <div class="case-grid">
+                    <a href="case-studies-details.html" class="case-card">
+                        <img src="assets/case1.jpg" alt="Case Study 1" loading="lazy">
+                        <h3>Election Analytics 2020</h3>
+                        <p>Boosted voter turnout with precise data.</p>
+                    </a>
+                    <a href="case-studies-details.html" class="case-card">
+                        <img src="assets/case2.jpg" alt="Case Study 2" loading="lazy">
+                        <h3>Business Growth 2022</h3>
+                        <p>Enhanced ROI for investors in Kenya.</p>
+                    </a>
+                </div>
+                <a href="case-studies-details.html" class="cta">View All Case Studies</a>
+            </div>
+        </section>
+
+        <section id="companies" class="companies">
+            <div class="container">
+                <h1 class="section-title">Companies We Work With</h1>
+                <div class="carousel-track">
+                    <img src="assets/company1.png" alt="Company 1" loading="lazy">
+                    <img src="assets/company2.png" alt="Company 2" loading="lazy">
+                    <img src="assets/company3.png" alt="Company 3" loading="lazy">
+                    <img src="assets/company4.png" alt="Company 4" loading="lazy">
+                    <img src="assets/company5.png" alt="Company 5" loading="lazy">
+                    <img src="assets/company6.png" alt="Company 6" loading="lazy">
+                    <img src="assets/company7.png" alt="Company 7" loading="lazy">
+                    <img src="assets/company8.png" alt="Company 8" loading="lazy">
+                    <img src="assets/company1.png" alt="Company 1" loading="lazy">
+                    <img src="assets/company2.png" alt="Company 2" loading="lazy">
+                    <img src="assets/company3.png" alt="Company 3" loading="lazy">
+                    <img src="assets/company4.png" alt="Company 4" loading="lazy">
+                    <img src="assets/company5.png" alt="Company 5" loading="lazy">
+                    <img src="assets/company6.png" alt="Company 6" loading="lazy">
+                    <img src="assets/company7.png" alt="Company 7" loading="lazy">
+                    <img src="assets/company8.png" alt="Company 8" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <h1 class="section-title">What Our Clients Say</h1>
+                <div class="testimonial-track">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p>"Superior Data transformed our campaign with precise voter insights."</p>
+                            <span>Kenyan Electoral Commission</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p>"Their analytics boosted our ROI by 30% in Rwanda."</p>
+                            <span>Tech Investor, Kigali</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p>"Superior Data's fraud detection saved our election process."</p>
+                            <span>Tanzanian Election Board</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p>"Their IoT solutions optimized our supply chain."</p>
+                            <span>Logistics Firm, Kampala</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p>"Actionable insights for our market entry strategy."</p>
+                            <span>Finance Startup, Nairobi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots">
+                    <span class="carousel-dot active"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq">
+            <div class="container">
+                <h1 class="section-title">Frequently Asked Questions</h1>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">How accurate are your predictions?<i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer">
+                            <p>Our models achieve 85-92% accuracy, validated through local partnerships and multi-source data.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What data sources do you use?<i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer">
+                            <p>We combine surveys, IoT sensors, and satellite data for comprehensive insights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Superior Data</h3>
+                    <p>Providing trusted data insights for Africa's elections and business landscape since 2015.</p>
+                    <div class="social-links">
+                        <a href="https://x.com/SuperiorDataKE"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/company/superior-data"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/SuperiorDataKE"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/superior_data"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="services.html">Services</a>
+                        <a href="data-insights.html">Data Insights</a>
+                        <a href="case-studies-details.html">Case Studies</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="about.html">About Us</a>
+                        <a href="testimonials.html">Testimonials</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</a>
+                        <a href="#"><i class="fas fa-phone"></i> +254 700 123 456</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@superiordata.co.ke</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive industry insights and updates.</p>
+                    <form name="newsletter" method="POST" data-netlify="true" class="newsletter">
+                        <input type="hidden" name="form-name" value="newsletter">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="cta">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Superior Data. All rights reserved. | A Superior Solutions Company</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="chatbot-container">
+        <button class="chatbot-button">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>Data Assistant</h3>
+                <button class="close-chat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your data assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Ask about our services..." id="chatbot-input">
+                <button class="send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

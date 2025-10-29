@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Superior Data</title>
+    <meta name="description" content="Get in touch with Superior Data for data analytics, election insights, and business intelligence services across Africa.">
+    <meta name="keywords" content="contact Superior Data, data analytics Africa, business intelligence consultation">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="assets/logo.png" alt="Superior Data Logo" class="logo-image" loading="lazy">
+            <div class="logo-text">
+                <span class="main-title">Superior Data</span>
+                <span class="sub-title">A Superior Solutions Company</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html.html#home">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="data-insights.html">Data Insights</a></li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="contact.html" class="nav-link active" data-section="contact">Contact</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <a href="get-started.html" class="cta">Get Started</a>
+    </header>
+
+    <main>
+        <!-- Contact Hero -->
+        <section class="contact-hero">
+            <div class="container">
+                <div class="contact-hero-content">
+                    <h1>Let's Start Your Data Journey</h1>
+                    <p>Ready to transform your organization with data-driven insights? Get in touch with our team of experts.</p>
+                    <div class="contact-stats">
+                        <div class="contact-stat">
+                            <strong>24-48 Hours</strong>
+                            <span>Response Time</span>
+                        </div>
+                        <div class="contact-stat">
+                            <strong>Free</strong>
+                            <span>Initial Consultation</span>
+                        </div>
+                        <div class="contact-stat">
+                            <strong>15+</strong>
+                            <span>African Countries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Main Section -->
+        <section class="contact-main">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-section">
+                        <h2>Send us a Message</h2>
+                        <form class="modern-contact-form" name="contact" method="POST" data-netlify="true">
+                            <input type="hidden" name="form-name" value="contact">
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" name="company">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service">Service Interest</label>
+                                <select id="service" name="service">
+                                    <option value="">Select a service</option>
+                                    <option value="election-analytics">Election Analytics</option>
+                                    <option value="business-intelligence">Business Intelligence</option>
+                                    <option value="custom-solutions">Custom Data Solutions</option>
+                                    <option value="multiple">Multiple Services</option>
+                                    <option value="not-sure">Not Sure Yet</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Your Message *</label>
+                                <textarea id="message" name="message" rows="6" placeholder="Tell us about your project or inquiry..." required></textarea>
+                            </div>
+
+                            <div class="form-submit">
+                                <button type="submit" class="cta large">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send Message
+                                </button>
+                                <p class="form-note">We'll get back to you within 24 hours</p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="contact-info-section">
+                        <div class="contact-info-card">
+                            <h3>Get in Touch</h3>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Our Office</h4>
+                                    <p>Nairobi, Kenya</p>
+                                    <span>East Africa Headquarters</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Call Us</h4>
+                                    <p>+254 700 123 456</p>
+                                    <span>Mon-Fri, 9AM-5PM EAT</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email Us</h4>
+                                    <p>info@superiordata.co.ke</p>
+                                    <span>We respond quickly</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Business Hours</h4>
+                                    <p>Monday - Friday</p>
+                                    <span>9:00 AM - 5:00 PM EAT</span>
+                                </div>
+                            </div>
+
+                            <div class="social-contact">
+                                <h4>Follow Us</h4>
+                                <div class="social-links">
+                                    <a href="https://x.com/SuperiorDataKE" class="social-link">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="https://www.linkedin.com/company/superior-data" class="social-link">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/SuperiorDataKE" class="social-link">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/superior_data" class="social-link">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Preview -->
+        <section class="contact-faq-preview">
+            <div class="container">
+                <h2>Common Questions</h2>
+                <div class="faq-preview-grid">
+                    <div class="faq-preview-item">
+                        <h4>How quickly can you start a project?</h4>
+                        <p>Most projects begin within 1-2 weeks after initial consultation and agreement.</p>
+                    </div>
+                    <div class="faq-preview-item">
+                        <h4>Do you work with international clients?</h4>
+                        <p>Yes, we serve clients across Africa and internationally with focus on African markets.</p>
+                    </div>
+                    <div class="faq-preview-item">
+                        <h4>What's your typical project timeline?</h4>
+                        <p>Timelines vary by project scope, typically 4-12 weeks for most engagements.</p>
+                    </div>
+                    <div class="faq-preview-item">
+                        <h4>Can you handle urgent projects?</h4>
+                        <p>Yes, we offer expedited services for time-sensitive projects and elections.</p>
+                    </div>
+                </div>
+                <div class="faq-cta">
+                    <a href="faq.html" class="cta secondary">View All FAQs</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Superior Data</h3>
+                <p>Trusted data analytics for Africa's elections and business landscape since 2015.</p>
+                <div class="social-links">
+                    <a href="https://x.com/SuperiorDataKE"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/superior-data"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/SuperiorDataKE"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/superior_data"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <div class="footer-links">
+                    <a href="election-analytics.html">Election Analytics</a>
+                    <a href="business-intelligence.html">Business Intelligence</a>
+                    <a href="custom-data-solutions.html">Custom Data Solutions</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <div class="footer-links">
+                    <a href="about.html">About Us</a>
+                    <a href="case-studies.html">Case Studies</a>
+                    <a href="testimonials.html">Testimonials</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive industry insights and updates.</p>
+                <form name="newsletter" method="POST" data-netlify="true" class="newsletter">
+                    <input type="hidden" name="form-name" value="newsletter">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="cta">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Superior Data. All rights reserved. | A Superior Solutions Company</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="chatbot-container">
+        <button class="chatbot-button">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>Data Assistant</h3>
+                <button class="close-chat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your data assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Ask about our services..." id="chatbot-input">
+                <button class="send-button"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
